@@ -8,6 +8,8 @@ function ConfirmationContent() {
   const searchParams = useSearchParams();
   const name = searchParams.get("name") || "Friend";
   const drink = searchParams.get("drink") || "your drink";
+  const size = searchParams.get("size");
+  const milk = searchParams.get("milk");
   const price = searchParams.get("price") || "0.00";
 
   return (
@@ -17,10 +19,17 @@ function ConfirmationContent() {
         <h1 className="text-2xl font-bold text-amber-900 mb-2">
           Order Confirmed!
         </h1>
-        <p className="text-gray-600 mb-6">
+        <p className="text-gray-600 mb-2">
           Thanks, <span className="font-semibold">{name}</span>! Your{" "}
           <span className="font-semibold">{drink}</span> is being prepared.
         </p>
+        {(size || milk) && (
+          <p className="text-sm text-gray-500 mb-6">
+            {size && <span>Size {size}</span>}
+            {size && milk && <span> · </span>}
+            {milk && <span>{milk} milk</span>}
+          </p>
+        )}
         <div className="bg-amber-50 rounded-lg p-4 mb-6">
           <p className="text-sm text-gray-500">Total</p>
           <p className="text-2xl font-bold text-amber-800">${price}</p>
